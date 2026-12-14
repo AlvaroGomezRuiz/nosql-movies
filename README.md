@@ -49,21 +49,13 @@ Un id con forma válida que no existe responde 404 y el texto `No movie found by
 
 El filtro de año usa «mayor que». Con estas seis películas, `/movies/year/2010` devuelve Interestelar y Buscando a Dory. Ninguna es de 2010.
 
-## Captura para el enunciado
+## Pruebas con Postman
 
-Ni Postman ni Insomnia están instalados en este equipo. Cuando abras uno de los dos, con el servidor ya arrancado, haz estas llamadas en este orden y guarda una imagen en `capturas/llamadas-api.png`. En las que llevan cuerpo, la cabecera es `Content-Type: application/json`.
+Las nueve llamadas se comprobaron con Postman Desktop y con Postman CLI. En los dos casos el resultado fue 9/9 correcto.
 
-1. `GET http://127.0.0.1:3000/movies` — 200 y las seis películas.
-2. `GET http://127.0.0.1:3000/movies/title/Interestelar` — 200, Christopher Nolan, 2014.
-3. `GET http://127.0.0.1:3000/movies/genre/Acción` — The Matrix y The Matrix Reloaded.
-4. `GET http://127.0.0.1:3000/movies/year/2010` — Interestelar y Buscando a Dory.
-5. `GET http://127.0.0.1:3000/movies/id/` seguido de un `_id` copiado del paso 1 — 200 y esa película.
-6. `POST http://127.0.0.1:3000/movies/create` con `{ "title": "Película de prueba", "director": "Dirección de prueba", "year": 2020, "genre": "Documental" }` — 201.
-7. `PUT http://127.0.0.1:3000/movies/edit/` y el `_id` del paso 6, con el mismo cuerpo pero `"year": 2021` y `"genre": "Ensayo"` — 200 y el documento anterior: año 2020 y género Documental.
-8. `DELETE http://127.0.0.1:3000/movies/` y ese mismo `_id` — 200 y `Movie deleted`.
-9. `GET` de ese `_id` — 404 y `No movie found by this id`.
+![Ejecución de la colección: consultas, alta y modificación](capturas/llamadas-api-01.webp)
 
-Después ejecuta otra vez `node seeds/movies.seed.js` para dejar las seis películas.
+![Ejecución de la colección: borrado y comprobación del 404](capturas/llamadas-api-02.webp)
 
 ## Identificadores
 
